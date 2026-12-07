@@ -1,0 +1,10 @@
+OPEN D:\二十四食\二十四食_全片动作修订_v3_交付\二十四食_全片动作修订_v9_立秋浇汁Duik_最终.aep
+奶奶 Duik wrist 0.000px, intersects bowl 0.65px, spoon rises 51.0px, dip frame 26
+爷爷 Duik wrist 0.000px, intersects bowl 0.65px, spoon rises 34.9px, dip frame 112
+爸爸 Duik wrist 0.000px, intersects bowl 0.65px, spoon rises 34.8px, dip frame 69
+妈妈 Duik wrist 0.000px, intersects bowl 0.65px, spoon rises 23.8px, dip frame 155
+女孩 Duik wrist 0.000px, intersects bowl 0.65px, spoon rises 53.1px, dip frame 198
+Kept 3 original steam overlays
+Checked 759 file-backed links
+SAVED D:\二十四食\二十四食_全片动作修订_v3_交付\二十四食_全片动作修订_v10_冬至五人Duik_最终.aep
+READY

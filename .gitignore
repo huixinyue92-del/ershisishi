@@ -1,0 +1,59 @@
+# Keep local production copies and generated files outside the Git history.
+/.codex-review/
+/24秒样片_v1/
+/24秒样片_v2_完整人物动作/
+/二十四食_全片动作修订_v3_交付/
+/AE原生关节探索/
+/AE逐帧精修_v4/
+/一周交付版_v5/
+/三分版精修_v6/
+/完整版_v1/
+/完整版_v2_衔接与物候修订/
+/雨水女孩_8秒验收_v1/
+/雨水女孩_8秒验收_v2_脸颊修订/
+
+/完整版_v3_统一字色与声音/*
+!/完整版_v3_统一字色与声音/BGM来源与许可.md
+
+/全片连续动作_v1_20261201/*
+!/全片连续动作_v1_20261201/制作脚本/
+!/全片连续动作_v1_20261201/冬至五人_v10/
+/全片连续动作_v1_20261201/冬至五人_v10/**
+!/全片连续动作_v1_20261201/冬至五人_v10/**/*.jsx
+!/全片连续动作_v1_20261201/冬至五人_v10/**/*.py
+!/全片连续动作_v1_20261201/冬至五人_v10/**/*.txt
+!/全片连续动作_v1_20261201/冬至五人_v10/中间/
+!/全片连续动作_v1_20261201/冬至五人_v10/女孩/
+!/全片连续动作_v1_20261201/冬至五人_v10/左侧/
+
+/文档导出/过程稿/
+/文档导出/*排版检查/
+/文档导出/*.json
+
+# AE media and delivery archives are shared through GitHub Releases.
+*.aep
+*.aepx
+*.aep 日志/
+Adobe After Effects 自动保存/
+*.psd
+*.mp4
+*.m4v
+*.mov
+*.mp3
+*.wav
+*.zip
+
+# Working caches and machine-specific files.
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+tts_packages/
+*.log
+~$*
+.env
+.env.*
+*.pem
+*.key
+Thumbs.db
+.DS_Store

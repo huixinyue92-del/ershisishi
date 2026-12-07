@@ -1,0 +1,1 @@
+(function(){var f=File('D:/二十四食/全片连续动作_v1_20261201/检查/关键原画路径.txt');f.encoding='UTF-8';f.open('w');var p=app.project;for(var i=1;i<=p.numItems;i++){var it=p.item(i);if(it instanceof FootageItem&&it.file&&(/片尾.*Q3|立春.*Q4/.test(it.name)||it.id===16465||it.id===16079))f.writeln(it.id+' '+it.name+' '+it.file.fsName);}f.close();})();

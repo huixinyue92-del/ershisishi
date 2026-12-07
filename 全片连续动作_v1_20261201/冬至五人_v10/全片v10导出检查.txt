@@ -1,0 +1,10 @@
+{
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "25/1",
+  "start_time": "0.000000",
+  "duration": "190.000000",
+  "nb_frames": "4750"
+}
+Frames [3540, 3790) from AE preview: SSIM 0.996833. Adjacent v9 frames: SSIM 0.996813.
+Original audio and timestamps verified: SHA256=718526664a7c91a75d7e4a5438ef4d84d5c84b7b30f2b653e5e60f81ad0cc97d

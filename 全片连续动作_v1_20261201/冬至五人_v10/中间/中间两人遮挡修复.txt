@@ -1,0 +1,1 @@
+SAVED native PSD C/D 01 02 07; original shape frames and localized transparency retained
