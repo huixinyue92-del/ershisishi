@@ -20,9 +20,9 @@ def package() -> None:
         for line in manifest.read_text(encoding="utf-8-sig").splitlines()
         if line.strip()
     }
-    # v24 adds four layered PSDs.
+    # v24 adds five layered PSDs.
     counts = Counter(path.suffix.lower() for path in media)
-    if counts != {".psd": 37, ".png": 256, ".wav": 60}:
+    if counts != {".psd": 38, ".png": 256, ".wav": 60}:
         raise ValueError(f"Unexpected media inventory in {manifest}: {counts}")
 
     delivery = DELIVERY.resolve()

@@ -102,7 +102,11 @@
    var plateRim=c.layer(9),tea=c.layer(27),surface=c.layer(26),cap=c.layer(14);
    map.H10.remove();map.H11.remove();
    take(c,'立秋_手臂与餐具',panel);
-   change(upper,'N03',[170,231]);change(fore,'N04',[119,315]);
+   take(c,'立秋_肩袖与面部修复',panel);
+   map.H01.remove();map.H02.remove();map.H04.remove();map.N03.remove();
+   map.H01=map.J01;map.H02=map.J03;map.H04=map.J04;
+   cap.enabled=false;map.N07.enabled=false;map.N08.enabled=false;
+   change(upper,'J02',[170,231]);change(fore,'N04',[119,315]);
    change(hand,'N06',[216,293]);
    // 去掉手背与袖口交界处多出的一小截底线
    function notch(l,pts){
@@ -115,7 +119,7 @@
    var elbow=c.layers.addNull(c.duration);elbow.guideLayer=true;elbow.name='CTRL 手肘｜肩下弧线';elbow.label=1;
    elbow.moveAfter(shoulder);A(elbow).setValue([0,0]);
    // 肘的朝向由关键帧给定，肩肘距离不变。前臂伸向观众时只缩短沿骨轴的投影。
-   var bends=[[0,[85,278]],[8,[84,282]],[15,[85,281]],[20,[90,288]],[26,[101,301]],[34,[115,312]],[50,[120,316]],[68,[124,319]],[81,[123,314]],[93,[111,309]],[109,[101,303]]];
+   var bends=[[0,[102,298]],[8,[102,302]],[15,[103,299]],[20,[106,303]],[26,[112,308]],[34,[117,314]],[50,[119,315]],[68,[122,317]],[81,[119,314]],[93,[114,312]],[109,[109,309]]];
    keys(P(elbow),bends);
    for(var be=2;be<bends.length;be++){
      P(elbow).setSpatialContinuousAtKey(be,true);P(elbow).setSpatialAutoBezierAtKey(be,true);
@@ -126,10 +130,19 @@
    var newEnd=A(fore).value;
    ik.property(36).expression='['+(newEnd[0]+100)+','+newEnd[1]+']';
    var proj='var u=thisComp.layer("'+shoulder.name+'").position;var e=thisComp.layer("'+elbow.name+'").position;var b=thisComp.layer("'+wrist.name+'").position;var q=u+normalize(e-u)*Math.sqrt(9657);';
+   // 用 Duik 的肘心驱动花袖下缘，上缘固定在衣领坐标。避免上下两条肩线错开。
+   var corner=upper.property('ADBE Effect Parade').addProperty('ADBE Corner Pin');
+   corner.name='花袖上沿固定｜下沿跟肘';
+   var left=170-A(upper).value[0],top=231-A(upper).value[1];
+   for(var ip=0;ip<4;ip++){
+     var xx=left+(ip%2?upper.source.width:0),yy=top+(ip>1?upper.source.height:0);
+     corner.property(ip+1).expression=proj+'var xy=['+xx+','+yy+'];thisLayer.fromComp(xy+(q-[119,315])*'+(ip>1?1.12:0)+');';
+     corner.property(ip+1).valueAtTime(.32,false);check(!corner.property(ip+1).expressionError,corner.property(ip+1).expressionError);
+   }
    S(fore).expression=proj+'[length(b,q),100]';
    var cuff=map.N05;pivot(cuff,[119,315]);cuff.moveBefore(fore);
    cuff.setParentWithJump(fore);P(cuff).setValue([newEnd[0],newEnd[1]]);R(cuff).setValue(0);
-   S(cuff).expression='var f=parent.scale[0];[10000/f*(.74+.26*f/100),100]';
+   S(cuff).expression='var f=parent.scale[0];[10000/f*(.61+.39*f/100),100]';
    var table=map.N01,bowl=map.N02,shift=70;
    table.moveBefore(panel);bowl.moveBefore(plate);surface.remove();tea.remove();
    function right(l){var xy=P(l).value;P(l).setValue([xy[0]+shift,xy[1]]);}
@@ -146,7 +159,7 @@
    var face=art('H03',[276,201]),smile=art('H04',[325,176],face);
    var shirt=map.H01,wall=map.H02;
    shirt.moveBefore(panel);wall.moveBefore(shirt);face.moveBefore(wall);smile.moveBefore(face);map.N08.moveBefore(wall);map.N07.moveBefore(shirt);
-   var guides=[[0,124,289,56,24],[4,124,303,56,26],[8,122,310,58,26],[11,123,307,55,22],[15,128,291,44,6],[19,137,278,30,-9],[24,163,271,15,-18],[29,193,276,5,-16],[34,210,283,1,-7],[38,214,285,2,-2]];
+   var guides=[[0,143,293,40,34],[4,140,303,44,36],[8,136,307,48,38],[11,138,305,45,33],[15,144,288,33,16],[19,152,276,21,-5],[24,170,273,12,-16],[29,194,276,5,-16],[34,210,283,1,-7],[38,214,285,2,-2]];
    function evalPose(tab,f,j){
       var i=1;while(i<tab.length-1&&f>tab[i][0])i++;
       var b=tab[i-1],d=tab[i],a=tab[Math.max(i-2,0)],e=tab[Math.min(tab.length-1,i+1)];

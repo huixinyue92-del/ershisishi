@@ -213,7 +213,7 @@
             visited++;
         }
         manifest.close();
-        require(visited===353, '媒体数量异常 '+visited);
+        require(visited===354, '媒体数量异常 '+visited);
         var titles=0, captions=0, picture=[], sound=0, voice=[], last=0, glyphs=0;
         for (var j=1; j<=master.numLayers; j++) {
             var l=master.layer(j);
@@ -342,6 +342,16 @@
         var first=inspectRig(cut),counts=inspectRig(r);
         require(first[0]===7&&counts[1]===1&&counts[2]>=2000&&counts[3]>=7,'绑定计数 '+first.join(',')+' / '+counts.join(','));
         require(tr(r.layer(8),'Position').numKeys===11&&tr(r.layer(6),'Position').numKeys===110,'手肘与手腕关键帧');
+        require(r.layer(35).name.indexOf('J04')===0&&r.layer(38).name.indexOf('J03')===0&&r.layer(40).name.indexOf('J01')===0,'面部与衣襟补层');
+        require(!r.layer(20).enabled&&!r.layer(37).enabled&&!r.layer(39).enabled,'旧肩线或旧底图仍在显示');
+        var pin=r.layer(21).property('ADBE Effect Parade').property('花袖上沿固定｜下沿跟肘');
+        require(pin!==null,'肩袖形变绑定');
+        for(var pi=1;pi<=4;pi++){
+            var pt=pin.property(pi);
+            for(var fi=0;fi<110;fi++)pt.valueAtTime(fi/25,false);
+            require(pt.expressionEnabled&&!pt.expressionError,'袖口跟随异常 '+pi);
+        }
+        report('肩袖四角跟随检查 110 帧。肩顶贴合衣领，旧肩线、衣襟贴片和发髻旧底停用。微笑图层限于鼻尖下方。');
         var v=r.layers.addNull(r.duration);v.guideLayer=true;
         tr(v,'Position').expression='var g=thisComp.layer("GOAL 奶奶手腕"),w=thisComp.layer("CTRL 持勺手腕｜Duik"),arm=thisComp.layer("G02 奶奶前臂与袖口"),s=thisComp.layer("CTRL 奶奶肩根");[length(g.toComp(g.anchorPoint),w.toComp(w.anchorPoint)),arm.toComp(arm.anchorPoint)[1]-s.toComp(s.anchorPoint)[1]]';
         var residual=0,minHeight=500;
