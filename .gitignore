@@ -57,3 +57,12 @@ tts_packages/
 *.key
 Thumbs.db
 .DS_Store
+
+# v29 local secrets, audio work dirs and scratch scripts.
+/.qwen_key.txt
+/.gh_tok.txt
+/千问配音/
+/二十四食_BUG修复_v25/
+/qwen_*.py
+/_*.py
+/_*.ps1

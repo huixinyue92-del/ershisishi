@@ -2,6 +2,16 @@
 
 《二十四食》是一部围绕二十四节气和时令美食制作的动画短片。当前协作工程为 **v24 立秋舀料与浇汁**，全片 3 分 06.60 秒。
 
+## v29 画面修订与千问配音（当前成片）
+
+最新带配音成片为 `二十四食_最终版_1080p_千问配音_v29.mp4`（1920×1080、25fps、186.6 秒，含千问 TTS 分角色配音与配乐）。在 [v29 发布页](https://github.com/huixinyue92-del/ershisishi/releases/tag/v29) 下载：
+
+- `ershisishi-v29-final-1080p-qwen-voice.mp4`：v29 成片（带音轨）
+- `ershisishi-v29-ae-project.zip`：v28 AE 工程 `二十四食_全片动作修订_v28_片尾署名居中.aep` ＋ 千问配音混音与分句
+- `ershisishi-v29-qwen-voice-pack.zip`：51 句已对齐分句 wav、人声混音 wav、提词 srt 与对齐清单
+
+本轮修订：v25 修掉 31 处画面 BUG；v27 修掉大暑奶奶收回手畸形、立冬饺子面皮糊块、大雪嘴型畸形、冬至嘴变竖红圈；v28 片尾署名删去底部音乐署名并把「二十四节气／人类非物质文化遗产」文字块居中；v29 用 `qwen-audio-3.1-tts-flash` 完成旁白（顾云舒）、奶奶（龙应桃）、小时（龙安灵希）三角色配音并对轨混音。修改说明、脚本与 AE 构建脚本见 [v29 修订与千问配音](v29_修订与千问配音/README.md)。
+
 ## 打开 v24 工程
 
 从 [v24 发布页](https://github.com/huixinyue92-del/ershisishi/releases/tag/v24) 下载 `ershisishi-v24-ae-project.zip` 并完整解压。用 After Effects 2024 打开 `二十四食_全片动作修订_v24_立秋分件.aep`，双击「二十四食｜v24 完整制作」。[制作脚本和关键帧索引](全片连续动作_v1_20261201/v24立秋分件) 可单独查看。
